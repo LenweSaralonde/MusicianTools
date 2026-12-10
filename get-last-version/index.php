@@ -29,6 +29,6 @@
 
 	header('Content-type: application/javascript');
 ?>
-var MUSICIAN_DOWNLOAD_URL = '<?php echo $url ?>';
-var MUSICIAN_VERSION = '<?php echo $version ?>';
+var MUSICIAN_DOWNLOAD_URL = <?php echo json_encode((string) $url, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
+var MUSICIAN_VERSION = <?php echo json_encode(preg_replace('/[^0-9A-Za-z.\-]/', '', (string) $version)) ?>;
 setMusicianVersion && setMusicianVersion(MUSICIAN_VERSION, MUSICIAN_DOWNLOAD_URL);
